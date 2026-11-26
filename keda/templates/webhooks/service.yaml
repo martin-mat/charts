@@ -26,6 +26,13 @@ metadata:
   name: {{ .Values.webhooks.name }}
   namespace: {{ .Release.Namespace }}
 spec:
+  {{- with .Values.service.ipFamilyPolicy }}
+  ipFamilyPolicy: {{ . }}
+  {{- end }}
+  {{- with .Values.service.ipFamilies }}
+  ipFamilies:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
   ports:
   - name: https
     port: 443

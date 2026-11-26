@@ -587,6 +587,12 @@ service:
   portHttpsTarget: 6443
   # -- Annotations to add the KEDA Metric Server service
   annotations: {}
+  # -- [IP family policy] of the KEDA operator, metrics server and admission webhooks services.
+  # `PreferDualStack` gives them an address of each family on a dual-stack cluster and changes nothing on a single-stack one.
+  # Set it to `SingleStack` to keep the cluster's primary family only, or to "" to leave it to the API server.
+  ipFamilyPolicy: PreferDualStack
+  # -- [IP families] of the KEDA services, in order of preference (for example `[IPv6, IPv4]`); empty leaves them to the cluster
+  ipFamilies: []
   # -- The minimum TLS version to use when KEDA components provide a TLS-enabled service.
   minTlsVersion: "TLS13"
   # -- The list of cipher suites to use when KEDA components provide a TLS-enabled service. When left empty or unset, the TLS implementation will provide a default list of cipher suites which are believed to be secure.
