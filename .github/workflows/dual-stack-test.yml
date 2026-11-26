@@ -1,0 +1,25 @@
+name: dual_stack (fork test)
+on:
+  push:
+    branches: [keda-dual-stack-test]
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [main-chart, this-branch]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
+      - if: matrix.ref == 'main-chart'
+        run: |
+          git fetch --depth 1 https://github.com/kedacore/charts main
+          git checkout FETCH_HEAD -- keda
+      - uses: lfn-cnti/testsuite-action@3c0e163cbbdde302cdd9abb9dbe8c2cbd6a72c71 # v1.4.0
+        with:
+          version: v2.4.1
+          cnf_config: .github/cnti/keda.yaml
+          tests: dual_stack
+          fail_on_failure: "false"
+          artifact_name: cnti-dual-stack-${{ matrix.ref }}
